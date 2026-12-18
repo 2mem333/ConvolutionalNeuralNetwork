@@ -1,0 +1,16 @@
+# Build outputs / IDE
+.vs/
+x64/
+Debug/
+Release/
+*.vcxproj.user
+
+# Datasets
+harf/
+rakam/
+32,10,357/
+*idx*-ubyte*
+
+# Weights / backups
+*.txt
+*.bak*
