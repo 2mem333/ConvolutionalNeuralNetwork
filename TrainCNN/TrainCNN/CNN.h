@@ -12,6 +12,7 @@ void ctrlCHandler(int s)
 	stopTrain = true;
 }
 
+
 struct _INPUTS
 {
 	int size;
@@ -23,13 +24,13 @@ struct _INPUTS
 	float* data;
 };
 
-struct _FILTERS // tum filtreler ayni boyutta olmak zorunda
+struct _FILTERS //ayni filtreler
 {
 	int count;
 	int width;
 	int height;
 	int z; //kanal sayisi, 3D featureMap'deki toplam 2D sayısı kadar. biz belirlemeyiz
-	float* data;
+	float* data; 
 	float* bias;
 };
 
@@ -40,6 +41,7 @@ struct _FMAP
 	int height;
 	float* data;
 };
+
 struct _POOLEDMAP
 {
 	int count;
@@ -52,10 +54,50 @@ struct _POOLEDMAP
 	int fmap_height;
 };
 
+struct _LAYER
+{
+	_FILTERS filters;
+	_FMAP fmap;
+	_POOLEDMAP pooled;
+
+	_FILTERS err;
+	_FMAP errp; //depooling oncesi errp
+	_FMAP grad;
+};
+
+
 class CNN {
 public:
-	_FILTERS filtersA;
-	_FILTERS filtersB;
+
+	CNN()
+	{
+
+	}
+	_LAYER* layers;
+	int layerCount;
+
+	//filterProperties: width, height, z, count
+	CNN(int layer_count, int* filterProperties)
+	{
+		layers = new _LAYER[layer_count];
+		layerCount = layer_count;
+		
+		for (int l = 0; l < layer_count; l++)
+		{
+			layers[l].filters.width = filterProperties[0 + l * 4];
+			layers[l].filters.height = filterProperties[1 + l * 4];
+			layers[l].filters.z = (l == 0) ? 1 : layers[l - 1].filters.count; //n-1. katmandaki filtre sayisi n katmandkai filtrelerin z'si olur
+			layers[l].filters.count = filterProperties[3 + l * 4];
+
+			//initialize filters data and bias
+			layers[l].filters.data = new float[layers[l].filters.count * layers[l].filters.z * layers[l].filters.width * layers[l].filters.height];
+			for (int k = 0; k < layers[l].filters.count * layers[l].filters.z * layers[l].filters.width * layers[l].filters.height; k++)
+				layers[l].filters.data[k] = ((float)rand() / RAND_MAX) * 0.2f - 0.1f;
+			layers[l].filters.bias = new float[layers[l].filters.count]();
+		}
+
+	}
+
 	_INPUTS input;
 	MultiLayerNetwork *mlp;
 
@@ -116,7 +158,7 @@ public:
 		return map;
 	}
 
-	//2 boyutlu err'i, 2 boyutlu inputlar üzerinde 
+	//N. katmanın 2 boyutlu err'ini, 2 boyutlu inputlar (N-1. katmanın pooledmap) üzerinde kaydır
 	_FMAP convulationBack2D(_POOLEDMAP input, _FILTERS filters)
 	{
 		_FMAP map;
@@ -140,30 +182,31 @@ public:
 		return map;
 	}
 
-	//3 boyutlu filterB'yi 3 boyutlu boş errp1 üzerinde kaydırarak karşılık düşen hücrelere: filterb*err2 kadar katki ekle 
-	_FMAP calculateErrp1(_POOLEDMAP pooled_map1, _FILTERS filters, _FILTERS err2)
+	//N. katmanın, 3 boyutlu filtreyi'sini 3 boyutlu boş errp (N-1 fmap boyutunda) üzerinde kaydırarak karşılık düşen hücrelere: filter2*err2 kadar katki ekle 
+	_FMAP calculateErrp1(_POOLEDMAP pooled_map_forSizes1, _FILTERS filters2, _FILTERS err2)
 	{
 		_FMAP map;
-		map.count = pooled_map1.count;
-		map.height = pooled_map1.height;
-		map.width = pooled_map1.width;
+		map.count = pooled_map_forSizes1.count;
+		map.height = pooled_map_forSizes1.height;
+		map.width = pooled_map_forSizes1.width;
 		map.data = new float[map.count * map.width * map.height]();
 
-		for (int filterInd = 0; filterInd < filters.count; filterInd++)
+		for (int filterInd = 0; filterInd < filters2.count; filterInd++)
 		{
 			for (int r = 0; r < err2.height; r++)
 				for (int c = 0; c < err2.width; c++)
 				{
 					float e = err2.data[c + r * err2.width + filterInd * err2.width * err2.height];
-					for (int z = 0; z < filters.z; z++)
-						for (int m = 0; m < filters.height; m++)
-							for (int n = 0; n < filters.width; n++)
-								map.data[c + n + (r + m) * map.width + z * (map.width * map.height)] += e * filters.data[n + m * filters.width + z * (filters.width * filters.height) + filterInd * filters.z * filters.width * filters.height];
+					for (int z = 0; z < filters2.z; z++)
+						for (int m = 0; m < filters2.height; m++)
+							for (int n = 0; n < filters2.width; n++)
+								map.data[c + n + (r + m) * map.width + z * (map.width * map.height)] += e * filters2.data[n + m * filters2.width + z * (filters2.width * filters2.height) + filterInd * filters2.z * filters2.width * filters2.height];
 				}
 		}
 
 		return map;
 	}
+	
 	_POOLEDMAP pool(_FMAP map) //2x2
 	{
 		_POOLEDMAP pooledMap;
@@ -204,6 +247,8 @@ public:
 
 		return pooledMap;
 	}
+	
+	//data'yı depool yaparak eski fmap boyutlarına çıkarır, pooledmap bize maske ve boyutları verir
 	_FILTERS depool(float* data, _POOLEDMAP map)
 	{
 		//err boyutu fmap boyutu ile aynı olacağından fonksiyona ilgili fmap'i veririz
@@ -290,65 +335,42 @@ public:
 		for (int k = 0; k < input.count * input.size; k++)
 			input.data[k] /= 255.0f;
 	}
-	void convSaveWeights(_FILTERS filtersA, _FILTERS filtersB)
+	void convSaveWeights()
 	{
 		std::ofstream convFile("conv_weight_values.txt");
-		convFile << filtersA.count << "\n";
-		convFile << filtersA.width << "\n";
-		convFile << filtersA.height << "\n";
+		convFile << layerCount << "\n";
 		convFile << "END\n";
-		for (int k = 0; k < filtersA.count * filtersA.width * filtersA.height; k++)
-			convFile << filtersA.data[k] << "\n";
-		convFile << "END\n";
-		for (int k = 0; k < filtersA.count; k++)
-			convFile << filtersA.bias[k] << "\n";
-		convFile << "END\n";
-		convFile << filtersB.count << "\n";
-		convFile << filtersB.width << "\n";
-		convFile << filtersB.height << "\n";
-		convFile << filtersB.z << "\n";
-		convFile << "END\n";
-		for (int k = 0; k < filtersB.count * filtersB.z * filtersB.width * filtersB.height; k++)
-			convFile << filtersB.data[k] << "\n";
-		convFile << "END\n";
-		for (int k = 0; k < filtersB.count; k++)
-			convFile << filtersB.bias[k] << "\n";
-		convFile << "END\n";
+		for (int l = 0; l < layerCount; l++)
+		{
+			convFile << layers[l].filters.count << "\n";
+			convFile << layers[l].filters.width << "\n";
+			convFile << layers[l].filters.height << "\n";
+			convFile << layers[l].filters.z << "\n";
+			convFile << "END\n";
+			for (int k = 0; k < layers[l].filters.count * layers[l].filters.z * layers[l].filters.width * layers[l].filters.height; k++)
+				convFile << layers[l].filters.data[k] << "\n";
+			convFile << "END\n";
+			for (int k = 0; k < layers[l].filters.count; k++)
+				convFile << layers[l].filters.bias[k] << "\n";
+			convFile << "END\n";
+		}
 		convFile.close();
 	}
 	
-	void setFilterA(int count, int width, int height)
+	void createMLP(int layerCountMLP, int* neurons)
 	{
-		filtersA.count = count;
-		filtersA.width = width;
-		filtersA.height = height;
-		filtersA.z = 1;
-		filtersA.data = new float[filtersA.count * filtersA.width * filtersA.height];
-		for (int k = 0; k < filtersA.count * filtersA.width * filtersA.height; k++)
-			filtersA.data[k] = ((float)rand() / RAND_MAX) * 0.2f - 0.1f;
-		filtersA.bias = new float[filtersA.count]();
-	}
-	void setFilterB(int count, int width, int height)
-	{
-		filtersB.count = count;
-		filtersB.width = width;
-		filtersB.height = height;
-		filtersB.z = filtersA.count;
-		filtersB.data = new float[filtersB.count * filtersB.z * filtersB.width * filtersB.height];
-		for (int k = 0; k < filtersB.count * filtersB.z * filtersB.width * filtersB.height; k++)
-			filtersB.data[k] = ((float)rand() / RAND_MAX) * 0.2f - 0.1f;
-		filtersB.bias = new float[filtersB.count]();
-	}
+		int h = input.height;
+		int w = input.width;
 
-	void createMLP(int layerCount, int* neurons)
-	{
-		int map1H = input.height - filtersA.height + 1;
-		int map1W = input.width - filtersA.width + 1;
-		int map2H = map1H / 2 - filtersB.height + 1;
-		int map2W = map1W / 2 - filtersB.width + 1;
-		int flatSize = filtersB.count * (map2H / 2) * (map2W / 2);
+		for (int l = 0; l < layerCount; l++) //padding olmadigindan her seferinde h,w degisir.
+		{
+			h = (h - layers[l].filters.height + 1) / 2;
+			w = (w - layers[l].filters.width + 1) / 2;
+		}
 
-		mlp = new MultiLayerNetwork(layerCount, neurons, flatSize, input.count);
+		int flatSize = layers[layerCount - 1].filters.count * h * w; //en son katmandaki filtre sayisi * en sonki h w
+
+		mlp = new MultiLayerNetwork(layerCountMLP, neurons, flatSize, input.count);
 		mlp->initializeWeights();
 		mlp->initializeBias();
 
@@ -369,46 +391,47 @@ public:
 			//shuffle yok...
 			for (int i = 0; i < input.count; i++)
 			{
+
 				//forward
-				_FMAP map1 = convulation2D(input, i, filtersA);
-				_POOLEDMAP pooled_map1 = pool(map1);
+				layers[0].fmap = convulation2D(input, i, layers[0].filters);
+				layers[0].pooled = pool(layers[0].fmap);
 
-				_FMAP map2 = convulation3D(pooled_map1, filtersB);
-				_POOLEDMAP pooled_map2 = pool(map2);
+				for (int l = 1; l < layerCount; l++)
+				{
+					layers[l].fmap = convulation3D(layers[l-1].pooled, layers[l].filters);
+					layers[l].pooled = pool(layers[l].fmap);
+				}
 
-				float* errp2 = mlp->TrainSample_MLP(pooled_map2.data, input.labels[i], lc_MLP);
+				int lastLayerInd = layerCount - 1;
+				layers[lastLayerInd].errp.data = mlp->TrainSample_MLP(layers[lastLayerInd].pooled.data, input.labels[i], lc_MLP);
 				totalError += mlp->sampleError;
 
 				//backward
-				_FILTERS err2 = depool(errp2, pooled_map2);
+				for (int layer = lastLayerInd; layer>0; layer--)
+				{
+					layers[layer].err = depool(layers[layer].errp.data, layers[layer].pooled);
+					layers[layer].grad = convulationBack2D(layers[layer - 1].pooled, layers[layer].err);
+					//-413 ile 414'yer degisirse, n. katmanin hatasi n+1'in güncellenmis hali ile bulunur.
+					layers[layer - 1].errp = calculateErrp1(layers[layer - 1].pooled, layers[layer].filters, layers[layer].err);
+					updateFilters(layers[layer].filters, layers[layer].grad, layers[layer].err, lc_CNN);
 
-				_FMAP errp1 = calculateErrp1(pooled_map1, filtersB, err2);
-				_FILTERS err1 = depool(errp1.data, pooled_map1);
+				}
 
+				layers[0].err = depool(layers[0].errp.data, layers[0].pooled);
+				layers[0].grad = convulation2D(input, i, layers[0].err, false);
+				updateFilters(layers[0].filters, layers[0].grad, layers[0].err, lc_CNN);
 
-				_FMAP gradB = convulationBack2D(pooled_map1, err2);
-
-				//update FiltersB
-				updateFilters(filtersB, gradB, err2, lc_CNN);
-
-
-				_FMAP gradA = convulation2D(input, i, err1, false);
-
-				//update FiltersA
-				updateFilters(filtersA, gradA, err1, lc_CNN);
-
-				delete[] map1.data;
-				delete[] pooled_map1.data;
-				delete[] pooled_map1.pool_mask;
-				delete[] map2.data;
-				delete[] pooled_map2.data;
-				delete[] pooled_map2.pool_mask;
-				delete[] err2.data;
-				delete[] errp1.data;
-				delete[] err1.data;
-				delete[] gradB.data;
-				delete[] gradA.data;
-
+				//bellek sizintisini onler
+				for (int l = 0; l < layerCount; l++)
+				{
+					delete[] layers[l].fmap.data;
+					delete[] layers[l].pooled.data;
+					delete[] layers[l].pooled.pool_mask;
+					delete[] layers[l].err.data;
+					delete[] layers[l].grad.data;
+					if (l != lastLayerInd)
+						delete[] layers[l].errp.data;
+				}
 				if (stopTrain)
 					break;
 			}
@@ -424,7 +447,7 @@ public:
 		std::cout << "Training time: " << std::chrono::duration<float>(endTime - startTime).count() << " s" << std::endl;
 
 		mlp->saveWeights();
-		convSaveWeights(filtersA, filtersB);
+		convSaveWeights();
 	}
 
 	int predictMLP(float* sample)
@@ -475,20 +498,24 @@ public:
 		int correct = 0;
 		for (int i = 0; i < testData.input.count; i++)
 		{
-			_FMAP map1 = convulation2D(testData.input, i, filtersA);
-			_POOLEDMAP pooled_map1 = pool(map1);
-			_FMAP map2 = convulation3D(pooled_map1, filtersB);
-			_POOLEDMAP pooled_map2 = pool(map2);
+			layers[0].fmap = convulation2D(testData.input, i, layers[0].filters);
+			layers[0].pooled = pool(layers[0].fmap);
 
-			if (predictMLP(pooled_map2.data) == testData.input.labels[i])
+			for (int l = 1; l < layerCount; l++)
+			{
+				layers[l].fmap = convulation3D(layers[l - 1].pooled, layers[l].filters);
+				layers[l].pooled = pool(layers[l].fmap);
+			}
+
+			if (predictMLP(layers[layerCount - 1].pooled.data) == testData.input.labels[i])
 				correct++;
 
-			delete[] map1.data;
-			delete[] pooled_map1.data;
-			delete[] pooled_map1.pool_mask;
-			delete[] map2.data;
-			delete[] pooled_map2.data;
-			delete[] pooled_map2.pool_mask;
+			for (int l = 0; l < layerCount; l++)
+			{
+				delete[] layers[l].fmap.data;
+				delete[] layers[l].pooled.data;
+				delete[] layers[l].pooled.pool_mask;
+			}
 		}
 
 		auto endTime = std::chrono::steady_clock::now();
@@ -510,47 +537,33 @@ public:
 
 		std::string line;
 
-		std::getline(convFile, line); filtersA.count = std::stoi(line);
-		std::getline(convFile, line); filtersA.width = std::stoi(line);
-		std::getline(convFile, line); filtersA.height = std::stoi(line);
-		filtersA.z = 1;
+		std::getline(convFile, line); this->layerCount = std::stoi(line);
 		std::getline(convFile, line);
+		layers = new _LAYER[this->layerCount];
 
-		filtersA.data = new float[filtersA.count * filtersA.width * filtersA.height];
-		for (int k = 0; k < filtersA.count * filtersA.width * filtersA.height; k++)
+		for (int l = 0; l < this->layerCount; l++)
 		{
+			std::getline(convFile, line); layers[l].filters.count = std::stoi(line);
+			std::getline(convFile, line); layers[l].filters.width = std::stoi(line);
+			std::getline(convFile, line); layers[l].filters.height = std::stoi(line);
+			std::getline(convFile, line); layers[l].filters.z = std::stoi(line);
 			std::getline(convFile, line);
-			filtersA.data[k] = std::stof(line);
-		}
-		std::getline(convFile, line);
 
-		filtersA.bias = new float[filtersA.count];
-		for (int k = 0; k < filtersA.count; k++)
-		{
+			layers[l].filters.data = new float[layers[l].filters.count * layers[l].filters.z * layers[l].filters.width * layers[l].filters.height];
+			for (int k = 0; k < layers[l].filters.count * layers[l].filters.z * layers[l].filters.width * layers[l].filters.height; k++)
+			{
+				std::getline(convFile, line);
+				layers[l].filters.data[k] = std::stof(line);
+			}
 			std::getline(convFile, line);
-			filtersA.bias[k] = std::stof(line);
-		}
-		std::getline(convFile, line);
 
-		std::getline(convFile, line); filtersB.count = std::stoi(line);
-		std::getline(convFile, line); filtersB.width = std::stoi(line);
-		std::getline(convFile, line); filtersB.height = std::stoi(line);
-		std::getline(convFile, line); filtersB.z = std::stoi(line);
-		std::getline(convFile, line);
-
-		filtersB.data = new float[filtersB.count * filtersB.z * filtersB.width * filtersB.height];
-		for (int k = 0; k < filtersB.count * filtersB.z * filtersB.width * filtersB.height; k++)
-		{
+			layers[l].filters.bias = new float[layers[l].filters.count];
+			for (int k = 0; k < layers[l].filters.count; k++)
+			{
+				std::getline(convFile, line);
+				layers[l].filters.bias[k] = std::stof(line);
+			}
 			std::getline(convFile, line);
-			filtersB.data[k] = std::stof(line);
-		}
-		std::getline(convFile, line);
-
-		filtersB.bias = new float[filtersB.count];
-		for (int k = 0; k < filtersB.count; k++)
-		{
-			std::getline(convFile, line);
-			filtersB.bias[k] = std::stof(line);
 		}
 		convFile.close();
 

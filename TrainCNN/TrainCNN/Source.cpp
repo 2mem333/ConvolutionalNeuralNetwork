@@ -7,10 +7,9 @@ int main()
 	float maxEpoch = 1000;
 	float minErr = 0.1f;
 
-	CNN trainCNN;
-
-	trainCNN.setFilterA(16, 3, 3);
-	trainCNN.setFilterB(32, 3, 3);
+	int layerCount = 2;
+	int filterProperties[8] = { 3,3,1,4,3,3,0,8 };
+	CNN trainCNN(layerCount, filterProperties);
 	
 	//trainCNN.readInputs("C:\\Users\\Efe\\Desktop\\TrainCNN\\TrainCNN\\harf\\emnist-letters-train-images-idx3-ubyte",
 	//	"C:\\Users\\Efe\\Desktop\\TrainCNN\\TrainCNN\\harf\\emnist-letters-train-labels-idx1-ubyte", true);
