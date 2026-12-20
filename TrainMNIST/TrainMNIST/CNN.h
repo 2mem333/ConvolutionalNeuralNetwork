@@ -58,6 +58,7 @@ public:
 	_FILTERS filtersB;
 	_INPUTS input;
 	MultiLayerNetwork *mlp;
+	std::vector<float> errorList;
 
 	//2 boyutlu filtreleri, 2 boyutlu resim üzerinde kaydırır.
 	_FMAP convulation2D(_INPUTS input, int inputInd, _FILTERS filters, bool relu = true)
@@ -414,6 +415,7 @@ public:
 			}
 
 			epoch++;
+			errorList.push_back(totalError / input.count);
 			std::cout << "Epoch " << epoch << " Error: " << totalError / input.count << std::endl;
 			isStop = (totalError / input.count) < minErr || stopTrain || epoch >= maxEpoch;
 			if (isStop)
@@ -425,5 +427,76 @@ public:
 
 		mlp->saveWeights();
 		convSaveWeights(filtersA, filtersB);
+	}
+
+	int predictMLP(float* sample)
+	{
+		float* fnet = new float[(int)mlp->totalBiasSize];
+
+		for (int ni = 0; ni < mlp->LayerNeuronCounts[0]; ni++)
+		{
+			float sum = 0;
+			for (int d = 0; d < mlp->dimension; d++)
+				sum += sample[d] * mlp->Neurons[ni + mlp->LayerNeuronCounts[0] * d];
+			sum += mlp->bias[ni + mlp->LayerBStartInd[0]];
+			fnet[ni + mlp->LayerBStartInd[0]] = (2.0f / (1.0f + exp(-sum))) - 1.0f;
+		}
+
+		for (int layer = 1; layer < mlp->layerCount; layer++)
+		{
+			for (int ni = 0; ni < mlp->LayerNeuronCounts[layer]; ni++)
+			{
+				float sum = 0;
+				for (int d = 0; d < mlp->LayerNeuronCounts[layer - 1]; d++)
+					sum += fnet[d + mlp->LayerBStartInd[layer - 1]] * mlp->Neurons[ni + mlp->LayerNeuronCounts[layer] * d + mlp->LayerStartsInd[layer]];
+				sum += mlp->bias[ni + mlp->LayerBStartInd[layer]];
+				fnet[ni + mlp->LayerBStartInd[layer]] = (2.0f / (1.0f + exp(-sum))) - 1.0f;
+			}
+		}
+
+		int outLayer = mlp->layerCount - 1;
+		int best = 0;
+		for (int o = 1; o < mlp->LayerNeuronCounts[outLayer]; o++)
+			if (fnet[o + mlp->LayerBStartInd[outLayer]] > fnet[best + mlp->LayerBStartInd[outLayer]])
+				best = o;
+
+		delete[] fnet;
+		return best;
+	}
+
+	void startTesting(std::string inpPath, std::string labelsPath, bool transpose = false)
+	{
+		std::cout << "Testing started...\n";
+		auto startTime = std::chrono::steady_clock::now();
+
+		CNN testData;
+		testData.input.count = 0;
+		testData.readInputs(inpPath, labelsPath, transpose);
+		testData.normalizeInputs();
+
+		int correct = 0;
+		for (int i = 0; i < testData.input.count; i++)
+		{
+			_FMAP map1 = convulation2D(testData.input, i, filtersA);
+			_POOLEDMAP pooled_map1 = pool(map1);
+			_FMAP map2 = convulation3D(pooled_map1, filtersB);
+			_POOLEDMAP pooled_map2 = pool(map2);
+
+			if (predictMLP(pooled_map2.data) == testData.input.labels[i])
+				correct++;
+
+			delete[] map1.data;
+			delete[] pooled_map1.data;
+			delete[] pooled_map1.pool_mask;
+			delete[] map2.data;
+			delete[] pooled_map2.data;
+			delete[] pooled_map2.pool_mask;
+		}
+
+		auto endTime = std::chrono::steady_clock::now();
+		std::cout << "Correct: " << correct << "/" << testData.input.count << std::endl;
+		if (testData.input.count > 0)
+			std::cout << "Accuracy: %" << 100.0f * correct / testData.input.count << std::endl;
+		std::cout << "Testing time: " << std::chrono::duration<float>(endTime - startTime).count() << " s" << std::endl;
 	}
 };

@@ -14,3 +14,6 @@ rakam/
 # Weights / backups
 *.txt
 *.bak*
+
+# Test images
+test_images/
