@@ -63,6 +63,9 @@ struct _LAYER
 	_FILTERS err;
 	_FMAP errp; //depooling oncesi errp
 	_FMAP grad;
+
+	int padding;
+	_POOLEDMAP padded;
 };
 
 
@@ -88,6 +91,7 @@ public:
 			layers[l].filters.height = filterProperties[1 + l * 4];
 			layers[l].filters.z = (l == 0) ? 1 : layers[l - 1].filters.count; //n-1. katmandaki filtre sayisi n katmandkai filtrelerin z'si olur
 			layers[l].filters.count = filterProperties[3 + l * 4];
+			layers[l].padding = filterProperties[2 + l * 4];
 
 			//initialize filters data and bias
 			layers[l].filters.data = new float[layers[l].filters.count * layers[l].filters.z * layers[l].filters.width * layers[l].filters.height];
@@ -273,6 +277,39 @@ public:
 						}
 		return err;
 	}
+	
+	_POOLEDMAP pad(float* data, int count, int width, int height, int p)
+	{
+		_POOLEDMAP padded;
+		padded.count = count;
+		padded.width = width + 2 * p;
+		padded.height = height + 2 * p;
+		padded.data = new float[padded.count * padded.width * padded.height]();
+		padded.pool_mask = nullptr;
+		padded.fmap_width = 0;
+		padded.fmap_height = 0;
+
+		for (int l = 0; l < count; l++)
+			for (int r = 0; r < height; r++)
+				for (int c = 0; c < width; c++)
+					padded.data[(c + p) + (r + p) * padded.width + l * padded.width * padded.height] = data[c + r * width + l * width * height];
+		return padded;
+	}
+	_FMAP crop(_FMAP map, int p)
+	{
+		_FMAP cropped;
+		cropped.count = map.count;
+		cropped.width = map.width - 2 * p;
+		cropped.height = map.height - 2 * p;
+		cropped.data = new float[cropped.count * cropped.width * cropped.height];
+
+		for (int l = 0; l < cropped.count; l++)
+			for (int r = 0; r < cropped.height; r++)
+				for (int c = 0; c < cropped.width; c++)
+					cropped.data[c + r * cropped.width + l * cropped.width * cropped.height] = map.data[(c + p) + (r + p) * map.width + l * map.width * map.height];
+		return cropped;
+	}
+	
 	void updateFilters(_FILTERS& filters, _FMAP grad, _FILTERS err, float lr)
 	{
 		for (int k = 0; k < filters.count * filters.z * filters.width * filters.height; k++)
@@ -346,6 +383,7 @@ public:
 			convFile << layers[l].filters.width << "\n";
 			convFile << layers[l].filters.height << "\n";
 			convFile << layers[l].filters.z << "\n";
+			convFile << layers[l].padding << "\n";
 			convFile << "END\n";
 			for (int k = 0; k < layers[l].filters.count * layers[l].filters.z * layers[l].filters.width * layers[l].filters.height; k++)
 				convFile << layers[l].filters.data[k] << "\n";
@@ -364,8 +402,8 @@ public:
 
 		for (int l = 0; l < layerCount; l++) //padding olmadigindan her seferinde h,w degisir.
 		{
-			h = (h - layers[l].filters.height + 1) / 2;
-			w = (w - layers[l].filters.width + 1) / 2;
+			h = (h + 2 * layers[l].padding - layers[l].filters.height + 1) / 2;
+			w = (w + 2 * layers[l].padding - layers[l].filters.width + 1) / 2;
 		}
 
 		int flatSize = layers[layerCount - 1].filters.count * h * w; //en son katmandaki filtre sayisi * en sonki h w
@@ -393,12 +431,13 @@ public:
 			{
 
 				//forward
-				layers[0].fmap = convulation2D(input, i, layers[0].filters);
-				layers[0].pooled = pool(layers[0].fmap);
-
-				for (int l = 1; l < layerCount; l++)
+				for (int l = 0; l < layerCount; l++)
 				{
-					layers[l].fmap = convulation3D(layers[l-1].pooled, layers[l].filters);
+					if (l == 0)
+						layers[l].padded = pad(input.data + i * input.size, 1, input.width, input.height, layers[l].padding);
+					else
+						layers[l].padded = pad(layers[l - 1].pooled.data, layers[l - 1].pooled.count, layers[l - 1].pooled.width, layers[l - 1].pooled.height, layers[l].padding);
+					layers[l].fmap = convulation3D(layers[l].padded, layers[l].filters);
 					layers[l].pooled = pool(layers[l].fmap);
 				}
 
@@ -410,20 +449,23 @@ public:
 				for (int layer = lastLayerInd; layer>0; layer--)
 				{
 					layers[layer].err = depool(layers[layer].errp.data, layers[layer].pooled);
-					layers[layer].grad = convulationBack2D(layers[layer - 1].pooled, layers[layer].err);
+					layers[layer].grad = convulationBack2D(layers[layer].padded, layers[layer].err);
 					//-413 ile 414'yer degisirse, n. katmanin hatasi n+1'in güncellenmis hali ile bulunur.
-					layers[layer - 1].errp = calculateErrp1(layers[layer - 1].pooled, layers[layer].filters, layers[layer].err);
+					_FMAP errpPadded = calculateErrp1(layers[layer].padded, layers[layer].filters, layers[layer].err);
+					layers[layer - 1].errp = crop(errpPadded, layers[layer].padding);
+					delete[] errpPadded.data;
 					updateFilters(layers[layer].filters, layers[layer].grad, layers[layer].err, lc_CNN);
 
 				}
 
 				layers[0].err = depool(layers[0].errp.data, layers[0].pooled);
-				layers[0].grad = convulation2D(input, i, layers[0].err, false);
+				layers[0].grad = convulationBack2D(layers[0].padded, layers[0].err);
 				updateFilters(layers[0].filters, layers[0].grad, layers[0].err, lc_CNN);
 
 				//bellek sizintisini onler
 				for (int l = 0; l < layerCount; l++)
 				{
+					delete[] layers[l].padded.data;
 					delete[] layers[l].fmap.data;
 					delete[] layers[l].pooled.data;
 					delete[] layers[l].pooled.pool_mask;
@@ -498,12 +540,13 @@ public:
 		int correct = 0;
 		for (int i = 0; i < testData.input.count; i++)
 		{
-			layers[0].fmap = convulation2D(testData.input, i, layers[0].filters);
-			layers[0].pooled = pool(layers[0].fmap);
-
-			for (int l = 1; l < layerCount; l++)
+			for (int l = 0; l < layerCount; l++)
 			{
-				layers[l].fmap = convulation3D(layers[l - 1].pooled, layers[l].filters);
+				if (l == 0)
+					layers[l].padded = pad(testData.input.data + i * testData.input.size, 1, testData.input.width, testData.input.height, layers[l].padding);
+				else
+					layers[l].padded = pad(layers[l - 1].pooled.data, layers[l - 1].pooled.count, layers[l - 1].pooled.width, layers[l - 1].pooled.height, layers[l].padding);
+				layers[l].fmap = convulation3D(layers[l].padded, layers[l].filters);
 				layers[l].pooled = pool(layers[l].fmap);
 			}
 
@@ -512,6 +555,7 @@ public:
 
 			for (int l = 0; l < layerCount; l++)
 			{
+				delete[] layers[l].padded.data;
 				delete[] layers[l].fmap.data;
 				delete[] layers[l].pooled.data;
 				delete[] layers[l].pooled.pool_mask;
@@ -547,6 +591,7 @@ public:
 			std::getline(convFile, line); layers[l].filters.width = std::stoi(line);
 			std::getline(convFile, line); layers[l].filters.height = std::stoi(line);
 			std::getline(convFile, line); layers[l].filters.z = std::stoi(line);
+			std::getline(convFile, line); layers[l].padding = std::stoi(line);
 			std::getline(convFile, line);
 
 			layers[l].filters.data = new float[layers[l].filters.count * layers[l].filters.z * layers[l].filters.width * layers[l].filters.height];

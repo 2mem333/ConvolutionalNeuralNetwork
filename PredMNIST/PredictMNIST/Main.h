@@ -35,8 +35,7 @@ namespace PredictMNIST {
 		int lastPredictTick = 0;
 		int mode = 0;
 		float* input = new float[28 * 28];
-		_FILTERS* filtersA = new _FILTERS[2]();
-		_FILTERS3D* filtersB = new _FILTERS3D[2]();
+		CNN** cnn = new CNN*[2]();
 
 
 
@@ -116,6 +115,7 @@ namespace PredictMNIST {
 	private: System::Windows::Forms::Label^ labelZ;
 	private: System::Windows::Forms::Label^ valueZ;
 	private: System::Windows::Forms::Label^ label13;
+	private: System::Windows::Forms::Button^ button4;
 	private: System::Windows::Forms::Button^ loadCnnWeigths;
 
 
@@ -284,6 +284,7 @@ namespace PredictMNIST {
 			this->valueY = (gcnew System::Windows::Forms::Label());
 			this->labelZ = (gcnew System::Windows::Forms::Label());
 			this->valueZ = (gcnew System::Windows::Forms::Label());
+			this->button4 = (gcnew System::Windows::Forms::Button());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
 			this->panel1->SuspendLayout();
 			this->panel3->SuspendLayout();
@@ -1633,6 +1634,23 @@ namespace PredictMNIST {
 			this->valueZ->TabIndex = 100;
 			this->valueZ->Text = L"%0";
 			// 
+			// button4
+			// 
+			this->button4->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(58)), static_cast<System::Int32>(static_cast<System::Byte>(58)),
+				static_cast<System::Int32>(static_cast<System::Byte>(58)));
+			this->button4->FlatStyle = System::Windows::Forms::FlatStyle::Popup;
+			this->button4->Font = (gcnew System::Drawing::Font(L"Century Gothic", 7.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(162)));
+			this->button4->ForeColor = System::Drawing::Color::White;
+			this->button4->Location = System::Drawing::Point(733, 357);
+			this->button4->Margin = System::Windows::Forms::Padding(2);
+			this->button4->Name = L"button4";
+			this->button4->Size = System::Drawing::Size(163, 29);
+			this->button4->TabIndex = 49;
+			this->button4->Text = L"Show Layer Outputs";
+			this->button4->UseVisualStyleBackColor = false;
+			this->button4->Click += gcnew System::EventHandler(this, &Main::button4_Click);
+			// 
 			// Main
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(96, 96);
@@ -1640,6 +1658,7 @@ namespace PredictMNIST {
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
 				static_cast<System::Int32>(static_cast<System::Byte>(30)));
 			this->ClientSize = System::Drawing::Size(917, 400);
+			this->Controls->Add(this->button4);
 			this->Controls->Add(this->button2);
 			this->Controls->Add(this->button1);
 			this->Controls->Add(this->loadCnnWeigths);
@@ -1753,45 +1772,62 @@ namespace PredictMNIST {
 		o->Filter = "Txt dosya (*.txt)|*.txt";
 
 		if (o->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
-			if (filtersA[mode].data != nullptr) { delete[] filtersA[mode].data; filtersA[mode].data = nullptr; }
-			if (filtersA[mode].bias != nullptr) { delete[] filtersA[mode].bias; filtersA[mode].bias = nullptr; }
-			if (filtersB[mode].data != nullptr) { delete[] filtersB[mode].data; filtersB[mode].data = nullptr; }
-			if (filtersB[mode].bias != nullptr) { delete[] filtersB[mode].bias; filtersB[mode].bias = nullptr; }
-
 			System::IO::StreamReader^ sr = gcnew System::IO::StreamReader(o->FileName);
 
-			filtersA[mode].count = System::Convert::ToInt32(sr->ReadLine());
-			filtersA[mode].width = System::Convert::ToInt32(sr->ReadLine());
-			filtersA[mode].height = System::Convert::ToInt32(sr->ReadLine());
-			sr->ReadLine();
+			CNN* loaded = new CNN();
+			try
+			{
+				loaded->layerCount = System::Convert::ToInt32(sr->ReadLine());
+				sr->ReadLine();
+				loaded->layers = new _LAYER[loaded->layerCount];
 
-			filtersA[mode].data = new float[filtersA[mode].count * filtersA[mode].width * filtersA[mode].height];
-			for (int k = 0; k < filtersA[mode].count * filtersA[mode].width * filtersA[mode].height; k++)
-				filtersA[mode].data[k] = float::Parse(sr->ReadLine(), System::Globalization::CultureInfo::InvariantCulture);
-			sr->ReadLine();
+				for (int l = 0; l < loaded->layerCount; l++)
+				{
+					_FILTERS& f = loaded->layers[l].filters;
+					f.count = System::Convert::ToInt32(sr->ReadLine());
+					f.width = System::Convert::ToInt32(sr->ReadLine());
+					f.height = System::Convert::ToInt32(sr->ReadLine());
+					f.z = System::Convert::ToInt32(sr->ReadLine());
+					String^ line = sr->ReadLine();
+					loaded->layers[l].padding = 0;
+					if (line != "END")
+					{
+						loaded->layers[l].padding = System::Convert::ToInt32(line);
+						sr->ReadLine();
+					}
 
-			filtersA[mode].bias = new float[filtersA[mode].count];
-			for (int k = 0; k < filtersA[mode].count; k++)
-				filtersA[mode].bias[k] = float::Parse(sr->ReadLine(), System::Globalization::CultureInfo::InvariantCulture);
-			sr->ReadLine();
+					f.data = new float[f.count * f.z * f.width * f.height];
+					for (int k = 0; k < f.count * f.z * f.width * f.height; k++)
+						f.data[k] = float::Parse(sr->ReadLine(), System::Globalization::CultureInfo::InvariantCulture);
+					sr->ReadLine();
 
-			filtersB[mode].count = System::Convert::ToInt32(sr->ReadLine());
-			filtersB[mode].width = System::Convert::ToInt32(sr->ReadLine());
-			filtersB[mode].height = System::Convert::ToInt32(sr->ReadLine());
-			filtersB[mode].z = System::Convert::ToInt32(sr->ReadLine());
-			sr->ReadLine();
-
-			filtersB[mode].data = new float[filtersB[mode].count * filtersB[mode].z * filtersB[mode].width * filtersB[mode].height];
-			for (int k = 0; k < filtersB[mode].count * filtersB[mode].z * filtersB[mode].width * filtersB[mode].height; k++)
-				filtersB[mode].data[k] = float::Parse(sr->ReadLine(), System::Globalization::CultureInfo::InvariantCulture);
-			sr->ReadLine();
-
-			filtersB[mode].bias = new float[filtersB[mode].count];
-			for (int k = 0; k < filtersB[mode].count; k++)
-				filtersB[mode].bias[k] = float::Parse(sr->ReadLine(), System::Globalization::CultureInfo::InvariantCulture);
-			sr->ReadLine();
+					f.bias = new float[f.count];
+					for (int k = 0; k < f.count; k++)
+						f.bias[k] = float::Parse(sr->ReadLine(), System::Globalization::CultureInfo::InvariantCulture);
+					sr->ReadLine();
+				}
+			}
+			catch (Exception^)
+			{
+				sr->Close();
+				delete loaded;
+				std::cout << "CNN agirlik dosyasi okunamadi!\n";
+				return;
+			}
 
 			sr->Close();
+
+			if (cnn[mode] != nullptr)
+			{
+				for (int l = 0; l < cnn[mode]->layerCount; l++)
+				{
+					delete[] cnn[mode]->layers[l].filters.data;
+					delete[] cnn[mode]->layers[l].filters.bias;
+				}
+				delete[] cnn[mode]->layers;
+				delete cnn[mode];
+			}
+			cnn[mode] = loaded;
 
 			updateInfo();
 
@@ -1832,27 +1868,22 @@ namespace PredictMNIST {
 		if (!neuron[mode].weightsLoaded)
 			return;
 
-		if (filtersA[mode].data != nullptr && filtersB[mode].data != nullptr)
+		if (cnn[mode] != nullptr)
 		{
-			_INPUTS cnnInput;
-			cnnInput.count = 1;
-			cnnInput.width = 28;
-			cnnInput.height = 28;
-			cnnInput.size = 28 * 28;
-			cnnInput.labels = nullptr;
-			cnnInput.data = new float[cnnInput.size];
-			for (int d = 0; d < cnnInput.size; d++)
-				cnnInput.data[d] = input[d];
-			normalizeInputs(cnnInput);
+			int layerCount = cnn[mode]->layerCount;
+			_FMAP* fmaps = new _FMAP[layerCount];
+			_POOLEDMAP* pooled = new _POOLEDMAP[layerCount];
+			runCNN(fmaps, pooled);
 
-			_FMAP map1 = convulation2D(cnnInput, 0, filtersA[mode]);
-			_POOLEDMAP pooled_map1 = pool(map1);
-
-			_FMAP map2 = convulation3D(pooled_map1, filtersB[mode]);
-			_POOLEDMAP pooled_map2 = pool(map2);
+			_POOLEDMAP last = pooled[layerCount - 1];
+			if (last.count * last.width * last.height != neuron[mode].dimension)
+			{
+				freeCNN(fmaps, pooled);
+				return;
+			}
 
 			PREDICT p;
-			p.initialize(pooled_map2.data, &neuron[mode]);
+			p.initialize(last.data, &neuron[mode]);
 
 			float* fnet = p.start_predict();
 			int outputLayer = neuron[mode].layerCount - 1;
@@ -1875,13 +1906,7 @@ namespace PredictMNIST {
 			}
 
 			delete[] fnet;
-			delete[] cnnInput.data;
-			delete[] map1.data;
-			delete[] pooled_map1.data;
-			delete[] pooled_map1.pool_mask;
-			delete[] map2.data;
-			delete[] pooled_map2.data;
-			delete[] pooled_map2.pool_mask;
+			freeCNN(fmaps, pooled);
 		}
 	}
 		   bool isDrawing = false;
@@ -1952,18 +1977,24 @@ namespace PredictMNIST {
 	private: void updateInfo() {
 		label15->Text = neuron[mode].weightsLoaded ? "LOADED" : "NO DATA";
 		label15->ForeColor = neuron[mode].weightsLoaded ? Color::Green : Color::Red;
-		label20->Text = filtersA[mode].data != nullptr ? "LOADED" : "NO DATA";
-		label20->ForeColor = filtersA[mode].data != nullptr ? Color::Green : Color::Red;
+		label20->Text = cnn[mode] != nullptr ? "LOADED" : "NO DATA";
+		label20->ForeColor = cnn[mode] != nullptr ? Color::Green : Color::Red;
 
 		richTextBox2->Clear();
-		if (filtersA[mode].data != nullptr)
+		if (cnn[mode] != nullptr)
 		{
-			int map2H = (28 - filtersA[mode].height + 1) / 2 - filtersB[mode].height + 1;
-			int map2W = (28 - filtersA[mode].width + 1) / 2 - filtersB[mode].width + 1;
-			richTextBox2->AppendText("CNN Layers: 2\n");
-			richTextBox2->AppendText(String::Format("Layer 1: {0} filters {1}x{2}\n", filtersA[mode].count, filtersA[mode].width, filtersA[mode].height));
-			richTextBox2->AppendText(String::Format("Layer 2: {0} filters {1}x{2}x{3}\n", filtersB[mode].count, filtersB[mode].width, filtersB[mode].height, filtersB[mode].z));
-			richTextBox2->AppendText(String::Format("Flatten: {0}\n", filtersB[mode].count * (map2H / 2) * (map2W / 2)));
+			int mapH = 28;
+			int mapW = 28;
+			richTextBox2->AppendText(String::Format("CNN Layers: {0}\n", cnn[mode]->layerCount));
+			for (int l = 0; l < cnn[mode]->layerCount; l++)
+			{
+				_FILTERS f = cnn[mode]->layers[l].filters;
+				int p = cnn[mode]->layers[l].padding;
+				richTextBox2->AppendText(String::Format("Layer {0}: {1} filters {2}x{3}x{4}, padding {5}\n", l + 1, f.count, f.width, f.height, f.z, p));
+				mapH = (mapH + 2 * p - f.height + 1) / 2;
+				mapW = (mapW + 2 * p - f.width + 1) / 2;
+			}
+			richTextBox2->AppendText(String::Format("Flatten: {0}\n", cnn[mode]->layers[cnn[mode]->layerCount - 1].filters.count * mapH * mapW));
 		}
 		if (neuron[mode].weightsLoaded)
 		{
@@ -1999,5 +2030,124 @@ namespace PredictMNIST {
 			input[i] = 0;
 	}
 
+	private: void runCNN(_FMAP* fmaps, _POOLEDMAP* pooled) {
+		float* cnnInput = new float[28 * 28];
+		for (int d = 0; d < 28 * 28; d++)
+			cnnInput[d] = input[d] / 255.0f;
+
+		for (int l = 0; l < cnn[mode]->layerCount; l++)
+		{
+			_POOLEDMAP padded;
+			if (l == 0)
+				padded = cnn[mode]->pad(cnnInput, 1, 28, 28, cnn[mode]->layers[l].padding);
+			else
+				padded = cnn[mode]->pad(pooled[l - 1].data, pooled[l - 1].count, pooled[l - 1].width, pooled[l - 1].height, cnn[mode]->layers[l].padding);
+			fmaps[l] = cnn[mode]->convulation3D(padded, cnn[mode]->layers[l].filters);
+			pooled[l] = cnn[mode]->pool(fmaps[l]);
+			delete[] padded.data;
+		}
+		delete[] cnnInput;
+	}
+	private: void freeCNN(_FMAP* fmaps, _POOLEDMAP* pooled) {
+		for (int l = 0; l < cnn[mode]->layerCount; l++)
+		{
+			delete[] fmaps[l].data;
+			delete[] pooled[l].data;
+			delete[] pooled[l].pool_mask;
+		}
+		delete[] fmaps;
+		delete[] pooled;
+	}
+	void drawFeatureMaps(float* data, int count, int width, int height, String^ text, String^ header)
+	{
+		int cols = (int)std::ceil(std::sqrt((double)count));
+		int rows = (count + cols - 1) / cols;
+		int gap = 2;
+		int scale = 500 / (cols * width + (cols + 1) * gap);
+		if (scale < 1)
+			scale = 1;
+		int cellW = width * scale;
+		int cellH = height * scale;
+
+		Bitmap^ bmp = gcnew Bitmap(cols * cellW + (cols + 1) * gap, rows * cellH + (rows + 1) * gap);
+		Graphics^ g = Graphics::FromImage(bmp);
+		g->Clear(Color::FromArgb(40, 40, 40));
+		delete g;
+
+		for (int f = 0; f < count; f++)
+		{
+			float* map = data + f * width * height;
+			float minV = map[0];
+			float maxV = map[0];
+			for (int k = 1; k < width * height; k++)
+			{
+				if (map[k] < minV) minV = map[k];
+				if (map[k] > maxV) maxV = map[k];
+			}
+			int x0 = gap + (f % cols) * (cellW + gap);
+			int y0 = gap + (f / cols) * (cellH + gap);
+			for (int r = 0; r < height; r++)
+				for (int c = 0; c < width; c++)
+				{
+					int p = (maxV > minV) ? (int)(255.0f * (map[c + r * width] - minV) / (maxV - minV)) : 0;
+					for (int m = 0; m < scale; m++)
+						for (int n = 0; n < scale; n++)
+							bmp->SetPixel(x0 + c * scale + n, y0 + r * scale + m, Color::FromArgb(p, p, p));
+				}
+		}
+
+		Form^ imgForm = gcnew Form();
+		imgForm->Text = text;
+		imgForm->ClientSize = System::Drawing::Size(bmp->Width, bmp->Height);
+		PictureBox^ pb = gcnew PictureBox();
+		pb->Dock = DockStyle::Fill;
+		pb->SizeMode = PictureBoxSizeMode::Zoom;
+		pb->Image = bmp;
+		imgForm->Controls->Add(pb);
+		if (header != nullptr)
+		{
+			Label^ headerLabel = gcnew Label();
+			headerLabel->Text = header;
+			headerLabel->Dock = DockStyle::Top;
+			headerLabel->Height = 30;
+			headerLabel->TextAlign = ContentAlignment::MiddleCenter;
+			headerLabel->Font = gcnew System::Drawing::Font(L"Century Gothic", 12, FontStyle::Bold);
+			headerLabel->ForeColor = Color::White;
+			headerLabel->BackColor = Color::FromArgb(58, 58, 58);
+			imgForm->Controls->Add(headerLabel);
+			imgForm->ClientSize = System::Drawing::Size(bmp->Width, bmp->Height + headerLabel->Height);
+		}
+		imgForm->Show();
+	}
+
+	private: System::Void button4_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (cnn[mode] == nullptr)
+		{
+			std::cout << "Once CNN agirliklarini yukle!\n";
+			return;
+		}
+
+		drawFeatureMaps(input, 1, 28, 28, L"Input", nullptr);
+
+		int layerCount = cnn[mode]->layerCount;
+		_FMAP* fmaps = new _FMAP[layerCount];
+		_POOLEDMAP* pooled = new _POOLEDMAP[layerCount];
+		runCNN(fmaps, pooled);
+
+		for (int l = 0; l < layerCount; l++)
+		{
+			drawFeatureMaps(fmaps[l].data, fmaps[l].count, fmaps[l].width, fmaps[l].height,
+				String::Format(L"Layer {0} - Konvolusyon + ReLU ({1} x {2}x{3})", l + 1, fmaps[l].count, fmaps[l].width, fmaps[l].height), nullptr);
+			if (l < layerCount - 1)
+				drawFeatureMaps(pooled[l].data, pooled[l].count, pooled[l].width, pooled[l].height,
+					String::Format(L"Layer {0} - Konvolusyon + ReLU + Pooling ({1} x {2}x{3})", l + 1, pooled[l].count, pooled[l].width, pooled[l].height), nullptr);
+			else
+				drawFeatureMaps(pooled[l].data, pooled[l].count, pooled[l].width, pooled[l].height,
+					String::Format(L"Layer {0} - Konvolusyon + ReLU + Pooling - MLP'ye giden ({1} x {2}x{3} = {4})", l + 1, pooled[l].count, pooled[l].width, pooled[l].height, pooled[l].count * pooled[l].width * pooled[l].height),
+					String::Format(L"MLP'ye giden ({0} deger)", pooled[l].count * pooled[l].width * pooled[l].height));
+		}
+
+		freeCNN(fmaps, pooled);
+	}
 };
 }

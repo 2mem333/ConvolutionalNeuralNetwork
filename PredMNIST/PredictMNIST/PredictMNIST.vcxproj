@@ -127,6 +127,7 @@
     <ClInclude Include="neuronStruct.h" />
     <ClInclude Include="predictFunctions.h" />
     <ClInclude Include="CNN.h" />
+    <ClInclude Include="MultiLayerNetwork.h" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Main.resx">
