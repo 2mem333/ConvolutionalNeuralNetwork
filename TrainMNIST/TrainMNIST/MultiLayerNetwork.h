@@ -154,9 +154,9 @@ public:
 			array[i] = 0;
 	}
 
-	void saveWeights()
+	void saveWeights(std::string folder = "")
 	{
-		std::ofstream file("weight_values.txt");
+		std::ofstream file(folder + "weight_values.txt");
 
 		file << dimension << "\n";
 		file << layerCount << "\n";

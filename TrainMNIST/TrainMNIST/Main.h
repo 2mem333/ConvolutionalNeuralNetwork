@@ -218,6 +218,9 @@ private: System::Windows::Forms::Label^ label24;
 private: System::Windows::Forms::Button^ button13;
 private: System::Windows::Forms::Label^ label22;
 private: System::Windows::Forms::Label^ label23;
+private: System::Windows::Forms::Button^ button12;
+private: System::Windows::Forms::TextBox^ textBox4;
+private: System::Windows::Forms::Label^ label26;
 
 private: System::ComponentModel::IContainer^ components;
 
@@ -261,6 +264,7 @@ private: System::ComponentModel::IContainer^ components;
 			this->label12 = (gcnew System::Windows::Forms::Label());
 			this->label11 = (gcnew System::Windows::Forms::Label());
 			this->label20 = (gcnew System::Windows::Forms::Label());
+			this->label24 = (gcnew System::Windows::Forms::Label());
 			this->label19 = (gcnew System::Windows::Forms::Label());
 			this->label10 = (gcnew System::Windows::Forms::Label());
 			this->label4 = (gcnew System::Windows::Forms::Label());
@@ -291,53 +295,53 @@ private: System::ComponentModel::IContainer^ components;
 			this->label21 = (gcnew System::Windows::Forms::Label());
 			this->label7 = (gcnew System::Windows::Forms::Label());
 			this->panel3 = (gcnew System::Windows::Forms::Panel());
-			this->layerHeightBox10 = (gcnew System::Windows::Forms::TextBox());
 			this->layerPaddingBox10 = (gcnew System::Windows::Forms::TextBox());
+			this->layerHeightBox10 = (gcnew System::Windows::Forms::TextBox());
 			this->layerWidthBox10 = (gcnew System::Windows::Forms::TextBox());
 			this->layerCountBox10 = (gcnew System::Windows::Forms::TextBox());
 			this->layerFilterLabel10 = (gcnew System::Windows::Forms::Label());
-			this->layerHeightBox9 = (gcnew System::Windows::Forms::TextBox());
 			this->layerPaddingBox9 = (gcnew System::Windows::Forms::TextBox());
+			this->layerHeightBox9 = (gcnew System::Windows::Forms::TextBox());
 			this->layerWidthBox9 = (gcnew System::Windows::Forms::TextBox());
 			this->layerCountBox9 = (gcnew System::Windows::Forms::TextBox());
 			this->layerFilterLabel9 = (gcnew System::Windows::Forms::Label());
-			this->layerHeightBox8 = (gcnew System::Windows::Forms::TextBox());
 			this->layerPaddingBox8 = (gcnew System::Windows::Forms::TextBox());
+			this->layerHeightBox8 = (gcnew System::Windows::Forms::TextBox());
 			this->layerWidthBox8 = (gcnew System::Windows::Forms::TextBox());
 			this->layerCountBox8 = (gcnew System::Windows::Forms::TextBox());
 			this->layerFilterLabel8 = (gcnew System::Windows::Forms::Label());
-			this->layerHeightBox7 = (gcnew System::Windows::Forms::TextBox());
 			this->layerPaddingBox7 = (gcnew System::Windows::Forms::TextBox());
+			this->layerHeightBox7 = (gcnew System::Windows::Forms::TextBox());
 			this->layerWidthBox7 = (gcnew System::Windows::Forms::TextBox());
 			this->layerCountBox7 = (gcnew System::Windows::Forms::TextBox());
 			this->layerFilterLabel7 = (gcnew System::Windows::Forms::Label());
-			this->layerHeightBox6 = (gcnew System::Windows::Forms::TextBox());
 			this->layerPaddingBox6 = (gcnew System::Windows::Forms::TextBox());
+			this->layerHeightBox6 = (gcnew System::Windows::Forms::TextBox());
 			this->layerWidthBox6 = (gcnew System::Windows::Forms::TextBox());
 			this->layerCountBox6 = (gcnew System::Windows::Forms::TextBox());
 			this->layerFilterLabel6 = (gcnew System::Windows::Forms::Label());
-			this->layerHeightBox5 = (gcnew System::Windows::Forms::TextBox());
 			this->layerPaddingBox5 = (gcnew System::Windows::Forms::TextBox());
+			this->layerHeightBox5 = (gcnew System::Windows::Forms::TextBox());
 			this->layerWidthBox5 = (gcnew System::Windows::Forms::TextBox());
 			this->layerCountBox5 = (gcnew System::Windows::Forms::TextBox());
 			this->layerFilterLabel5 = (gcnew System::Windows::Forms::Label());
-			this->layerHeightBox4 = (gcnew System::Windows::Forms::TextBox());
 			this->layerPaddingBox4 = (gcnew System::Windows::Forms::TextBox());
+			this->layerHeightBox4 = (gcnew System::Windows::Forms::TextBox());
 			this->layerWidthBox4 = (gcnew System::Windows::Forms::TextBox());
 			this->layerCountBox4 = (gcnew System::Windows::Forms::TextBox());
 			this->layerFilterLabel4 = (gcnew System::Windows::Forms::Label());
-			this->layerHeightBox3 = (gcnew System::Windows::Forms::TextBox());
 			this->layerPaddingBox3 = (gcnew System::Windows::Forms::TextBox());
+			this->layerHeightBox3 = (gcnew System::Windows::Forms::TextBox());
 			this->layerWidthBox3 = (gcnew System::Windows::Forms::TextBox());
 			this->layerCountBox3 = (gcnew System::Windows::Forms::TextBox());
 			this->layerFilterLabel3 = (gcnew System::Windows::Forms::Label());
-			this->layerHeightBox2 = (gcnew System::Windows::Forms::TextBox());
 			this->layerPaddingBox2 = (gcnew System::Windows::Forms::TextBox());
+			this->layerHeightBox2 = (gcnew System::Windows::Forms::TextBox());
 			this->layerWidthBox2 = (gcnew System::Windows::Forms::TextBox());
 			this->layerCountBox2 = (gcnew System::Windows::Forms::TextBox());
 			this->layerFilterLabel2 = (gcnew System::Windows::Forms::Label());
-			this->layerHeightBox1 = (gcnew System::Windows::Forms::TextBox());
 			this->layerPaddingBox1 = (gcnew System::Windows::Forms::TextBox());
+			this->layerHeightBox1 = (gcnew System::Windows::Forms::TextBox());
 			this->layerWidthBox1 = (gcnew System::Windows::Forms::TextBox());
 			this->layerCountBox1 = (gcnew System::Windows::Forms::TextBox());
 			this->layerFilterLabel1 = (gcnew System::Windows::Forms::Label());
@@ -355,7 +359,6 @@ private: System::ComponentModel::IContainer^ components;
 			this->panel2 = (gcnew System::Windows::Forms::Panel());
 			this->errorPerEpochChart = (gcnew System::Windows::Forms::DataVisualization::Charting::Chart());
 			this->label15 = (gcnew System::Windows::Forms::Label());
-			this->label24 = (gcnew System::Windows::Forms::Label());
 			this->label16 = (gcnew System::Windows::Forms::Label());
 			this->button7 = (gcnew System::Windows::Forms::Button());
 			this->textBox17 = (gcnew System::Windows::Forms::TextBox());
@@ -365,12 +368,15 @@ private: System::ComponentModel::IContainer^ components;
 			this->checkBox4 = (gcnew System::Windows::Forms::CheckBox());
 			this->checkBox5 = (gcnew System::Windows::Forms::CheckBox());
 			this->panel4 = (gcnew System::Windows::Forms::Panel());
+			this->button13 = (gcnew System::Windows::Forms::Button());
 			this->button9 = (gcnew System::Windows::Forms::Button());
 			this->button10 = (gcnew System::Windows::Forms::Button());
 			this->button11 = (gcnew System::Windows::Forms::Button());
-			this->button13 = (gcnew System::Windows::Forms::Button());
 			this->label22 = (gcnew System::Windows::Forms::Label());
 			this->label23 = (gcnew System::Windows::Forms::Label());
+			this->button12 = (gcnew System::Windows::Forms::Button());
+			this->textBox4 = (gcnew System::Windows::Forms::TextBox());
+			this->label26 = (gcnew System::Windows::Forms::Label());
 			this->panel1->SuspendLayout();
 			this->panel5->SuspendLayout();
 			this->panel3->SuspendLayout();
@@ -612,6 +618,19 @@ private: System::ComponentModel::IContainer^ components;
 			this->label20->TabIndex = 76;
 			this->label20->Text = L"Layer Indeks";
 			// 
+			// label24
+			// 
+			this->label24->AutoSize = true;
+			this->label24->Font = (gcnew System::Drawing::Font(L"Century Gothic", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(162)));
+			this->label24->ForeColor = System::Drawing::Color::White;
+			this->label24->Location = System::Drawing::Point(191, 103);
+			this->label24->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
+			this->label24->Name = L"label24";
+			this->label24->Size = System::Drawing::Size(31, 17);
+			this->label24->TabIndex = 161;
+			this->label24->Text = L"Pad";
+			// 
 			// label19
 			// 
 			this->label19->AutoSize = true;
@@ -624,19 +643,6 @@ private: System::ComponentModel::IContainer^ components;
 			this->label19->Size = System::Drawing::Size(16, 17);
 			this->label19->TabIndex = 75;
 			this->label19->Text = L"H";
-			// 
-			// label24
-			// 
-			this->label24->AutoSize = true;
-			this->label24->Font = (gcnew System::Drawing::Font(L"Century Gothic", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(162)));
-			this->label24->ForeColor = System::Drawing::Color::White;
-			this->label24->Location = System::Drawing::Point(191, 103);
-			this->label24->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
-			this->label24->Name = L"label24";
-			this->label24->Size = System::Drawing::Size(30, 17);
-			this->label24->TabIndex = 161;
-			this->label24->Text = L"Pad";
 			// 
 			// label10
 			// 
@@ -1101,6 +1107,20 @@ private: System::ComponentModel::IContainer^ components;
 			this->panel3->Size = System::Drawing::Size(240, 250);
 			this->panel3->TabIndex = 72;
 			// 
+			// layerPaddingBox10
+			// 
+			this->layerPaddingBox10->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)),
+				static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)));
+			this->layerPaddingBox10->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->layerPaddingBox10->ForeColor = System::Drawing::Color::White;
+			this->layerPaddingBox10->Location = System::Drawing::Point(190, 228);
+			this->layerPaddingBox10->Margin = System::Windows::Forms::Padding(2);
+			this->layerPaddingBox10->Name = L"layerPaddingBox10";
+			this->layerPaddingBox10->Size = System::Drawing::Size(24, 20);
+			this->layerPaddingBox10->TabIndex = 160;
+			this->layerPaddingBox10->Text = L"1";
+			this->layerPaddingBox10->Visible = false;
+			// 
 			// layerHeightBox10
 			// 
 			this->layerHeightBox10->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
@@ -1114,20 +1134,6 @@ private: System::ComponentModel::IContainer^ components;
 			this->layerHeightBox10->TabIndex = 112;
 			this->layerHeightBox10->Text = L"3";
 			this->layerHeightBox10->Visible = false;
-			// 
-			// layerPaddingBox10
-			// 
-			this->layerPaddingBox10->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
-				static_cast<System::Int32>(static_cast<System::Byte>(45)));
-			this->layerPaddingBox10->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
-			this->layerPaddingBox10->ForeColor = System::Drawing::Color::White;
-			this->layerPaddingBox10->Location = System::Drawing::Point(190, 228);
-			this->layerPaddingBox10->Margin = System::Windows::Forms::Padding(2);
-			this->layerPaddingBox10->Name = L"layerPaddingBox10";
-			this->layerPaddingBox10->Size = System::Drawing::Size(24, 20);
-			this->layerPaddingBox10->TabIndex = 160;
-			this->layerPaddingBox10->Text = L"1";
-			this->layerPaddingBox10->Visible = false;
 			// 
 			// layerWidthBox10
 			// 
@@ -1171,20 +1177,6 @@ private: System::ComponentModel::IContainer^ components;
 			this->layerFilterLabel10->Text = L"Layer10 Filter:";
 			this->layerFilterLabel10->Visible = false;
 			// 
-			// layerHeightBox9
-			// 
-			this->layerHeightBox9->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
-				static_cast<System::Int32>(static_cast<System::Byte>(45)));
-			this->layerHeightBox9->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
-			this->layerHeightBox9->ForeColor = System::Drawing::Color::White;
-			this->layerHeightBox9->Location = System::Drawing::Point(162, 203);
-			this->layerHeightBox9->Margin = System::Windows::Forms::Padding(2);
-			this->layerHeightBox9->Name = L"layerHeightBox9";
-			this->layerHeightBox9->Size = System::Drawing::Size(24, 20);
-			this->layerHeightBox9->TabIndex = 108;
-			this->layerHeightBox9->Text = L"3";
-			this->layerHeightBox9->Visible = false;
-			// 
 			// layerPaddingBox9
 			// 
 			this->layerPaddingBox9->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
@@ -1198,6 +1190,20 @@ private: System::ComponentModel::IContainer^ components;
 			this->layerPaddingBox9->TabIndex = 159;
 			this->layerPaddingBox9->Text = L"1";
 			this->layerPaddingBox9->Visible = false;
+			// 
+			// layerHeightBox9
+			// 
+			this->layerHeightBox9->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
+				static_cast<System::Int32>(static_cast<System::Byte>(45)));
+			this->layerHeightBox9->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->layerHeightBox9->ForeColor = System::Drawing::Color::White;
+			this->layerHeightBox9->Location = System::Drawing::Point(162, 203);
+			this->layerHeightBox9->Margin = System::Windows::Forms::Padding(2);
+			this->layerHeightBox9->Name = L"layerHeightBox9";
+			this->layerHeightBox9->Size = System::Drawing::Size(24, 20);
+			this->layerHeightBox9->TabIndex = 108;
+			this->layerHeightBox9->Text = L"3";
+			this->layerHeightBox9->Visible = false;
 			// 
 			// layerWidthBox9
 			// 
@@ -1241,20 +1247,6 @@ private: System::ComponentModel::IContainer^ components;
 			this->layerFilterLabel9->Text = L"Layer9 Filter:";
 			this->layerFilterLabel9->Visible = false;
 			// 
-			// layerHeightBox8
-			// 
-			this->layerHeightBox8->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
-				static_cast<System::Int32>(static_cast<System::Byte>(45)));
-			this->layerHeightBox8->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
-			this->layerHeightBox8->ForeColor = System::Drawing::Color::White;
-			this->layerHeightBox8->Location = System::Drawing::Point(162, 178);
-			this->layerHeightBox8->Margin = System::Windows::Forms::Padding(2);
-			this->layerHeightBox8->Name = L"layerHeightBox8";
-			this->layerHeightBox8->Size = System::Drawing::Size(24, 20);
-			this->layerHeightBox8->TabIndex = 104;
-			this->layerHeightBox8->Text = L"3";
-			this->layerHeightBox8->Visible = false;
-			// 
 			// layerPaddingBox8
 			// 
 			this->layerPaddingBox8->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
@@ -1268,6 +1260,20 @@ private: System::ComponentModel::IContainer^ components;
 			this->layerPaddingBox8->TabIndex = 158;
 			this->layerPaddingBox8->Text = L"1";
 			this->layerPaddingBox8->Visible = false;
+			// 
+			// layerHeightBox8
+			// 
+			this->layerHeightBox8->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
+				static_cast<System::Int32>(static_cast<System::Byte>(45)));
+			this->layerHeightBox8->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->layerHeightBox8->ForeColor = System::Drawing::Color::White;
+			this->layerHeightBox8->Location = System::Drawing::Point(162, 178);
+			this->layerHeightBox8->Margin = System::Windows::Forms::Padding(2);
+			this->layerHeightBox8->Name = L"layerHeightBox8";
+			this->layerHeightBox8->Size = System::Drawing::Size(24, 20);
+			this->layerHeightBox8->TabIndex = 104;
+			this->layerHeightBox8->Text = L"3";
+			this->layerHeightBox8->Visible = false;
 			// 
 			// layerWidthBox8
 			// 
@@ -1311,20 +1317,6 @@ private: System::ComponentModel::IContainer^ components;
 			this->layerFilterLabel8->Text = L"Layer8 Filter:";
 			this->layerFilterLabel8->Visible = false;
 			// 
-			// layerHeightBox7
-			// 
-			this->layerHeightBox7->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
-				static_cast<System::Int32>(static_cast<System::Byte>(45)));
-			this->layerHeightBox7->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
-			this->layerHeightBox7->ForeColor = System::Drawing::Color::White;
-			this->layerHeightBox7->Location = System::Drawing::Point(162, 153);
-			this->layerHeightBox7->Margin = System::Windows::Forms::Padding(2);
-			this->layerHeightBox7->Name = L"layerHeightBox7";
-			this->layerHeightBox7->Size = System::Drawing::Size(24, 20);
-			this->layerHeightBox7->TabIndex = 100;
-			this->layerHeightBox7->Text = L"3";
-			this->layerHeightBox7->Visible = false;
-			// 
 			// layerPaddingBox7
 			// 
 			this->layerPaddingBox7->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
@@ -1338,6 +1330,20 @@ private: System::ComponentModel::IContainer^ components;
 			this->layerPaddingBox7->TabIndex = 157;
 			this->layerPaddingBox7->Text = L"1";
 			this->layerPaddingBox7->Visible = false;
+			// 
+			// layerHeightBox7
+			// 
+			this->layerHeightBox7->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
+				static_cast<System::Int32>(static_cast<System::Byte>(45)));
+			this->layerHeightBox7->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->layerHeightBox7->ForeColor = System::Drawing::Color::White;
+			this->layerHeightBox7->Location = System::Drawing::Point(162, 153);
+			this->layerHeightBox7->Margin = System::Windows::Forms::Padding(2);
+			this->layerHeightBox7->Name = L"layerHeightBox7";
+			this->layerHeightBox7->Size = System::Drawing::Size(24, 20);
+			this->layerHeightBox7->TabIndex = 100;
+			this->layerHeightBox7->Text = L"3";
+			this->layerHeightBox7->Visible = false;
 			// 
 			// layerWidthBox7
 			// 
@@ -1381,20 +1387,6 @@ private: System::ComponentModel::IContainer^ components;
 			this->layerFilterLabel7->Text = L"Layer7 Filter:";
 			this->layerFilterLabel7->Visible = false;
 			// 
-			// layerHeightBox6
-			// 
-			this->layerHeightBox6->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
-				static_cast<System::Int32>(static_cast<System::Byte>(45)));
-			this->layerHeightBox6->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
-			this->layerHeightBox6->ForeColor = System::Drawing::Color::White;
-			this->layerHeightBox6->Location = System::Drawing::Point(162, 128);
-			this->layerHeightBox6->Margin = System::Windows::Forms::Padding(2);
-			this->layerHeightBox6->Name = L"layerHeightBox6";
-			this->layerHeightBox6->Size = System::Drawing::Size(24, 20);
-			this->layerHeightBox6->TabIndex = 96;
-			this->layerHeightBox6->Text = L"3";
-			this->layerHeightBox6->Visible = false;
-			// 
 			// layerPaddingBox6
 			// 
 			this->layerPaddingBox6->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
@@ -1408,6 +1400,20 @@ private: System::ComponentModel::IContainer^ components;
 			this->layerPaddingBox6->TabIndex = 156;
 			this->layerPaddingBox6->Text = L"1";
 			this->layerPaddingBox6->Visible = false;
+			// 
+			// layerHeightBox6
+			// 
+			this->layerHeightBox6->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
+				static_cast<System::Int32>(static_cast<System::Byte>(45)));
+			this->layerHeightBox6->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->layerHeightBox6->ForeColor = System::Drawing::Color::White;
+			this->layerHeightBox6->Location = System::Drawing::Point(162, 128);
+			this->layerHeightBox6->Margin = System::Windows::Forms::Padding(2);
+			this->layerHeightBox6->Name = L"layerHeightBox6";
+			this->layerHeightBox6->Size = System::Drawing::Size(24, 20);
+			this->layerHeightBox6->TabIndex = 96;
+			this->layerHeightBox6->Text = L"3";
+			this->layerHeightBox6->Visible = false;
 			// 
 			// layerWidthBox6
 			// 
@@ -1451,20 +1457,6 @@ private: System::ComponentModel::IContainer^ components;
 			this->layerFilterLabel6->Text = L"Layer6 Filter:";
 			this->layerFilterLabel6->Visible = false;
 			// 
-			// layerHeightBox5
-			// 
-			this->layerHeightBox5->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
-				static_cast<System::Int32>(static_cast<System::Byte>(45)));
-			this->layerHeightBox5->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
-			this->layerHeightBox5->ForeColor = System::Drawing::Color::White;
-			this->layerHeightBox5->Location = System::Drawing::Point(162, 103);
-			this->layerHeightBox5->Margin = System::Windows::Forms::Padding(2);
-			this->layerHeightBox5->Name = L"layerHeightBox5";
-			this->layerHeightBox5->Size = System::Drawing::Size(24, 20);
-			this->layerHeightBox5->TabIndex = 92;
-			this->layerHeightBox5->Text = L"3";
-			this->layerHeightBox5->Visible = false;
-			// 
 			// layerPaddingBox5
 			// 
 			this->layerPaddingBox5->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
@@ -1478,6 +1470,20 @@ private: System::ComponentModel::IContainer^ components;
 			this->layerPaddingBox5->TabIndex = 155;
 			this->layerPaddingBox5->Text = L"1";
 			this->layerPaddingBox5->Visible = false;
+			// 
+			// layerHeightBox5
+			// 
+			this->layerHeightBox5->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
+				static_cast<System::Int32>(static_cast<System::Byte>(45)));
+			this->layerHeightBox5->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->layerHeightBox5->ForeColor = System::Drawing::Color::White;
+			this->layerHeightBox5->Location = System::Drawing::Point(162, 103);
+			this->layerHeightBox5->Margin = System::Windows::Forms::Padding(2);
+			this->layerHeightBox5->Name = L"layerHeightBox5";
+			this->layerHeightBox5->Size = System::Drawing::Size(24, 20);
+			this->layerHeightBox5->TabIndex = 92;
+			this->layerHeightBox5->Text = L"3";
+			this->layerHeightBox5->Visible = false;
 			// 
 			// layerWidthBox5
 			// 
@@ -1521,20 +1527,6 @@ private: System::ComponentModel::IContainer^ components;
 			this->layerFilterLabel5->Text = L"Layer5 Filter:";
 			this->layerFilterLabel5->Visible = false;
 			// 
-			// layerHeightBox4
-			// 
-			this->layerHeightBox4->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
-				static_cast<System::Int32>(static_cast<System::Byte>(45)));
-			this->layerHeightBox4->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
-			this->layerHeightBox4->ForeColor = System::Drawing::Color::White;
-			this->layerHeightBox4->Location = System::Drawing::Point(162, 78);
-			this->layerHeightBox4->Margin = System::Windows::Forms::Padding(2);
-			this->layerHeightBox4->Name = L"layerHeightBox4";
-			this->layerHeightBox4->Size = System::Drawing::Size(24, 20);
-			this->layerHeightBox4->TabIndex = 88;
-			this->layerHeightBox4->Text = L"3";
-			this->layerHeightBox4->Visible = false;
-			// 
 			// layerPaddingBox4
 			// 
 			this->layerPaddingBox4->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
@@ -1548,6 +1540,20 @@ private: System::ComponentModel::IContainer^ components;
 			this->layerPaddingBox4->TabIndex = 154;
 			this->layerPaddingBox4->Text = L"1";
 			this->layerPaddingBox4->Visible = false;
+			// 
+			// layerHeightBox4
+			// 
+			this->layerHeightBox4->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
+				static_cast<System::Int32>(static_cast<System::Byte>(45)));
+			this->layerHeightBox4->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->layerHeightBox4->ForeColor = System::Drawing::Color::White;
+			this->layerHeightBox4->Location = System::Drawing::Point(162, 78);
+			this->layerHeightBox4->Margin = System::Windows::Forms::Padding(2);
+			this->layerHeightBox4->Name = L"layerHeightBox4";
+			this->layerHeightBox4->Size = System::Drawing::Size(24, 20);
+			this->layerHeightBox4->TabIndex = 88;
+			this->layerHeightBox4->Text = L"3";
+			this->layerHeightBox4->Visible = false;
 			// 
 			// layerWidthBox4
 			// 
@@ -1591,20 +1597,6 @@ private: System::ComponentModel::IContainer^ components;
 			this->layerFilterLabel4->Text = L"Layer4 Filter:";
 			this->layerFilterLabel4->Visible = false;
 			// 
-			// layerHeightBox3
-			// 
-			this->layerHeightBox3->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
-				static_cast<System::Int32>(static_cast<System::Byte>(45)));
-			this->layerHeightBox3->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
-			this->layerHeightBox3->ForeColor = System::Drawing::Color::White;
-			this->layerHeightBox3->Location = System::Drawing::Point(162, 53);
-			this->layerHeightBox3->Margin = System::Windows::Forms::Padding(2);
-			this->layerHeightBox3->Name = L"layerHeightBox3";
-			this->layerHeightBox3->Size = System::Drawing::Size(24, 20);
-			this->layerHeightBox3->TabIndex = 84;
-			this->layerHeightBox3->Text = L"3";
-			this->layerHeightBox3->Visible = false;
-			// 
 			// layerPaddingBox3
 			// 
 			this->layerPaddingBox3->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
@@ -1618,6 +1610,20 @@ private: System::ComponentModel::IContainer^ components;
 			this->layerPaddingBox3->TabIndex = 153;
 			this->layerPaddingBox3->Text = L"1";
 			this->layerPaddingBox3->Visible = false;
+			// 
+			// layerHeightBox3
+			// 
+			this->layerHeightBox3->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
+				static_cast<System::Int32>(static_cast<System::Byte>(45)));
+			this->layerHeightBox3->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->layerHeightBox3->ForeColor = System::Drawing::Color::White;
+			this->layerHeightBox3->Location = System::Drawing::Point(162, 53);
+			this->layerHeightBox3->Margin = System::Windows::Forms::Padding(2);
+			this->layerHeightBox3->Name = L"layerHeightBox3";
+			this->layerHeightBox3->Size = System::Drawing::Size(24, 20);
+			this->layerHeightBox3->TabIndex = 84;
+			this->layerHeightBox3->Text = L"3";
+			this->layerHeightBox3->Visible = false;
 			// 
 			// layerWidthBox3
 			// 
@@ -1661,19 +1667,6 @@ private: System::ComponentModel::IContainer^ components;
 			this->layerFilterLabel3->Text = L"Layer3 Filter:";
 			this->layerFilterLabel3->Visible = false;
 			// 
-			// layerHeightBox2
-			// 
-			this->layerHeightBox2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
-				static_cast<System::Int32>(static_cast<System::Byte>(45)));
-			this->layerHeightBox2->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
-			this->layerHeightBox2->ForeColor = System::Drawing::Color::White;
-			this->layerHeightBox2->Location = System::Drawing::Point(162, 28);
-			this->layerHeightBox2->Margin = System::Windows::Forms::Padding(2);
-			this->layerHeightBox2->Name = L"layerHeightBox2";
-			this->layerHeightBox2->Size = System::Drawing::Size(24, 20);
-			this->layerHeightBox2->TabIndex = 80;
-			this->layerHeightBox2->Text = L"3";
-			// 
 			// layerPaddingBox2
 			// 
 			this->layerPaddingBox2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
@@ -1686,6 +1679,19 @@ private: System::ComponentModel::IContainer^ components;
 			this->layerPaddingBox2->Size = System::Drawing::Size(24, 20);
 			this->layerPaddingBox2->TabIndex = 152;
 			this->layerPaddingBox2->Text = L"1";
+			// 
+			// layerHeightBox2
+			// 
+			this->layerHeightBox2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
+				static_cast<System::Int32>(static_cast<System::Byte>(45)));
+			this->layerHeightBox2->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->layerHeightBox2->ForeColor = System::Drawing::Color::White;
+			this->layerHeightBox2->Location = System::Drawing::Point(162, 28);
+			this->layerHeightBox2->Margin = System::Windows::Forms::Padding(2);
+			this->layerHeightBox2->Name = L"layerHeightBox2";
+			this->layerHeightBox2->Size = System::Drawing::Size(24, 20);
+			this->layerHeightBox2->TabIndex = 80;
+			this->layerHeightBox2->Text = L"3";
 			// 
 			// layerWidthBox2
 			// 
@@ -1726,19 +1732,6 @@ private: System::ComponentModel::IContainer^ components;
 			this->layerFilterLabel2->TabIndex = 77;
 			this->layerFilterLabel2->Text = L"Layer2 Filter:";
 			// 
-			// layerHeightBox1
-			// 
-			this->layerHeightBox1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
-				static_cast<System::Int32>(static_cast<System::Byte>(45)));
-			this->layerHeightBox1->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
-			this->layerHeightBox1->ForeColor = System::Drawing::Color::White;
-			this->layerHeightBox1->Location = System::Drawing::Point(162, 3);
-			this->layerHeightBox1->Margin = System::Windows::Forms::Padding(2);
-			this->layerHeightBox1->Name = L"layerHeightBox1";
-			this->layerHeightBox1->Size = System::Drawing::Size(24, 20);
-			this->layerHeightBox1->TabIndex = 76;
-			this->layerHeightBox1->Text = L"3";
-			// 
 			// layerPaddingBox1
 			// 
 			this->layerPaddingBox1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
@@ -1751,6 +1744,19 @@ private: System::ComponentModel::IContainer^ components;
 			this->layerPaddingBox1->Size = System::Drawing::Size(24, 20);
 			this->layerPaddingBox1->TabIndex = 151;
 			this->layerPaddingBox1->Text = L"1";
+			// 
+			// layerHeightBox1
+			// 
+			this->layerHeightBox1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
+				static_cast<System::Int32>(static_cast<System::Byte>(45)));
+			this->layerHeightBox1->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->layerHeightBox1->ForeColor = System::Drawing::Color::White;
+			this->layerHeightBox1->Location = System::Drawing::Point(162, 3);
+			this->layerHeightBox1->Margin = System::Windows::Forms::Padding(2);
+			this->layerHeightBox1->Name = L"layerHeightBox1";
+			this->layerHeightBox1->Size = System::Drawing::Size(24, 20);
+			this->layerHeightBox1->TabIndex = 76;
+			this->layerHeightBox1->Text = L"3";
 			// 
 			// layerWidthBox1
 			// 
@@ -1960,6 +1966,9 @@ private: System::ComponentModel::IContainer^ components;
 			// 
 			this->panel2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(50)), static_cast<System::Int32>(static_cast<System::Byte>(50)),
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->panel2->Controls->Add(this->button12);
+			this->panel2->Controls->Add(this->textBox4);
+			this->panel2->Controls->Add(this->label26);
 			this->panel2->Controls->Add(this->errorPerEpochChart);
 			this->panel2->Controls->Add(this->label15);
 			this->panel2->Controls->Add(this->button1);
@@ -1967,7 +1976,7 @@ private: System::ComponentModel::IContainer^ components;
 			this->panel2->Controls->Add(this->label3);
 			this->panel2->Controls->Add(this->textBox5);
 			this->panel2->Controls->Add(this->label5);
-			this->panel2->Location = System::Drawing::Point(1271, 27);
+			this->panel2->Location = System::Drawing::Point(155, 27);
 			this->panel2->Name = L"panel2";
 			this->panel2->Size = System::Drawing::Size(522, 455);
 			this->panel2->TabIndex = 58;
@@ -2156,10 +2165,27 @@ private: System::ComponentModel::IContainer^ components;
 			this->panel4->Controls->Add(this->button3);
 			this->panel4->Controls->Add(this->button6);
 			this->panel4->Controls->Add(this->button2);
-			this->panel4->Location = System::Drawing::Point(705, 27);
+			this->panel4->Location = System::Drawing::Point(155, 27);
 			this->panel4->Name = L"panel4";
 			this->panel4->Size = System::Drawing::Size(522, 455);
 			this->panel4->TabIndex = 59;
+			// 
+			// button13
+			// 
+			this->button13->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(58)), static_cast<System::Int32>(static_cast<System::Byte>(58)),
+				static_cast<System::Int32>(static_cast<System::Byte>(58)));
+			this->button13->FlatStyle = System::Windows::Forms::FlatStyle::Popup;
+			this->button13->Font = (gcnew System::Drawing::Font(L"Century Gothic", 11, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(162)));
+			this->button13->ForeColor = System::Drawing::Color::White;
+			this->button13->Location = System::Drawing::Point(15, 402);
+			this->button13->Margin = System::Windows::Forms::Padding(2);
+			this->button13->Name = L"button13";
+			this->button13->Size = System::Drawing::Size(377, 30);
+			this->button13->TabIndex = 70;
+			this->button13->Text = L"Load External Weights";
+			this->button13->UseVisualStyleBackColor = false;
+			this->button13->Click += gcnew System::EventHandler(this, &Main::button13_Click);
 			// 
 			// button9
 			// 
@@ -2206,23 +2232,6 @@ private: System::ComponentModel::IContainer^ components;
 			this->button11->UseVisualStyleBackColor = false;
 			this->button11->Click += gcnew System::EventHandler(this, &Main::button11_Click);
 			// 
-			// button13
-			// 
-			this->button13->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(58)), static_cast<System::Int32>(static_cast<System::Byte>(58)),
-				static_cast<System::Int32>(static_cast<System::Byte>(58)));
-			this->button13->FlatStyle = System::Windows::Forms::FlatStyle::Popup;
-			this->button13->Font = (gcnew System::Drawing::Font(L"Century Gothic", 12.75F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(162)));
-			this->button13->ForeColor = System::Drawing::Color::White;
-			this->button13->Location = System::Drawing::Point(15, 402);
-			this->button13->Margin = System::Windows::Forms::Padding(2);
-			this->button13->Name = L"button13";
-			this->button13->Size = System::Drawing::Size(377, 30);
-			this->button13->TabIndex = 70;
-			this->button13->Text = L"Load External Weights";
-			this->button13->UseVisualStyleBackColor = false;
-			this->button13->Click += gcnew System::EventHandler(this, &Main::button13_Click);
-			// 
 			// label22
 			// 
 			this->label22->AutoSize = true;
@@ -2249,13 +2258,54 @@ private: System::ComponentModel::IContainer^ components;
 			this->label23->TabIndex = 64;
 			this->label23->Text = L"Not Set";
 			// 
+			// button12
+			// 
+			this->button12->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(58)), static_cast<System::Int32>(static_cast<System::Byte>(58)),
+				static_cast<System::Int32>(static_cast<System::Byte>(58)));
+			this->button12->FlatStyle = System::Windows::Forms::FlatStyle::Popup;
+			this->button12->ForeColor = System::Drawing::Color::White;
+			this->button12->Location = System::Drawing::Point(451, 423);
+			this->button12->Margin = System::Windows::Forms::Padding(2);
+			this->button12->Name = L"button12";
+			this->button12->Size = System::Drawing::Size(44, 19);
+			this->button12->TabIndex = 64;
+			this->button12->Text = L"...";
+			this->button12->UseVisualStyleBackColor = false;
+			// 
+			// textBox4
+			// 
+			this->textBox4->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(45)),
+				static_cast<System::Int32>(static_cast<System::Byte>(45)));
+			this->textBox4->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->textBox4->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(162)));
+			this->textBox4->ForeColor = System::Drawing::Color::White;
+			this->textBox4->Location = System::Drawing::Point(21, 423);
+			this->textBox4->Margin = System::Windows::Forms::Padding(2);
+			this->textBox4->Name = L"textBox4";
+			this->textBox4->Size = System::Drawing::Size(426, 20);
+			this->textBox4->TabIndex = 63;
+			// 
+			// label26
+			// 
+			this->label26->AutoSize = true;
+			this->label26->Font = (gcnew System::Drawing::Font(L"Century Gothic", 10, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(162)));
+			this->label26->ForeColor = System::Drawing::Color::White;
+			this->label26->Location = System::Drawing::Point(18, 402);
+			this->label26->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
+			this->label26->Name = L"label26";
+			this->label26->Size = System::Drawing::Size(152, 19);
+			this->label26->TabIndex = 62;
+			this->label26->Text = L"Weights Save Folder:";
+			// 
 			// Main
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(40)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
 				static_cast<System::Int32>(static_cast<System::Byte>(40)));
-			this->ClientSize = System::Drawing::Size(1805, 747);
+			this->ClientSize = System::Drawing::Size(689, 491);
 			this->Controls->Add(this->label23);
 			this->Controls->Add(this->label22);
 			this->Controls->Add(this->button11);
@@ -2347,8 +2397,32 @@ private: System::ComponentModel::IContainer^ components;
 			this->Text = L"Train MNIST - Katman sayisi resim boyutu icin fazla";
 			return;
 		}
+		std::string saveFolder = "";
+		if (textBox4->Text->Trim()->Length > 0)
+		{
+			try
+			{
+				System::IO::Directory::CreateDirectory(textBox4->Text->Trim());
+			}
+			catch (Exception^)
+			{
+				std::cout << "Kayit klasoru olusturulamadi!\n";
+				return;
+			}
+			saveFolder = msclr::interop::marshal_as<std::string>(textBox4->Text->Trim()->TrimEnd(gcnew array<wchar_t>{ '\\', '/' })) + "\\";
+		}
+
 		trainCNN->createMLP(mlpLayerCount, mlpNeurons);
-		trainCNN->startLearning(maxEpoch, minError, lcCNN, lcMLP);
+		auto trainStart = std::chrono::steady_clock::now();
+		trainCNN->startLearning(maxEpoch, minError, lcCNN, lcMLP, saveFolder);
+		float trainSeconds = std::chrono::duration<float>(std::chrono::steady_clock::now() - trainStart).count();
+
+		std::ofstream resultsFile(saveFolder + "training_results.txt");
+		for (int i = 0; i < trainCNN->errorList.size(); i++)
+			resultsFile << "Epoch " << i + 1 << ": " << trainCNN->errorList[i] << "\n";
+		int trainMinutes = (int)(trainSeconds / 60);
+		resultsFile << "Training time: " << trainMinutes << " min " << trainSeconds - trainMinutes * 60 << " s (" << trainSeconds << " s)\n";
+		resultsFile.close();
 		label23->Text = L"from Train";
 		label23->ForeColor = System::Drawing::Color::LimeGreen;
 

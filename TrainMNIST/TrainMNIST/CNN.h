@@ -373,9 +373,9 @@ public:
 		for (int k = 0; k < input.count * input.size; k++)
 			input.data[k] /= 255.0f;
 	}
-	void convSaveWeights()
+	void convSaveWeights(std::string folder = "")
 	{
-		std::ofstream convFile("conv_weight_values.txt");
+		std::ofstream convFile(folder + "conv_weight_values.txt");
 		convFile << layerCount << "\n";
 		convFile << "END\n";
 		for (int l = 0; l < layerCount; l++)
@@ -415,7 +415,7 @@ public:
 
 	}
 
-	void startLearning(int maxEpoch, float minErr, float lc_CNN, float lc_MLP)
+	void startLearning(int maxEpoch, float minErr, float lc_CNN, float lc_MLP, std::string folder = "")
 	{
 		bool isStop;
 		int epoch = 0;
@@ -490,8 +490,8 @@ public:
 		auto endTime = std::chrono::steady_clock::now();
 		std::cout << "Training time: " << std::chrono::duration<float>(endTime - startTime).count() << " s" << std::endl;
 
-		mlp->saveWeights();
-		convSaveWeights();
+		mlp->saveWeights(folder);
+		convSaveWeights(folder);
 	}
 
 	int predictMLP(float* sample)
